@@ -152,3 +152,46 @@ If the `messages` key is provided and you are using an OpenAI compatible API, be
 
 FIM is enabled by supplying the `fim` key in the `parameters` object.
 
+```json
+{
+    "completion": {
+        "model": "model1",
+        "parameters": {
+            "fim": {
+                "start": "<fim_prefix>",
+                "middle": "<fim_suffix>",
+                "end": "<fim_middle>"
+            },
+            "max_context_size": 1024
+        }
+    }
+}
+```
+
+With the `file_store` backend, this will prepend `start`, insert `middle` at the cursor, and append `end` to the code around the cursor.
+
+### Text Completion
+
+If both `messages` and `fim` are omitted, the model performs text completion. Be sure to provide the `completions_endpoint` if using an OpenAI compatible API. In this case, the `file_store` backend will take `max_context_size` tokens before the cursor as the prompt.
+
+### Other Parameters
+
+The other parameters available are dependent on the backend being used. 
+
+**llama.cpp:**
+- **max_tokens** restricts the number of tokens the model generates
+
+**OpenAI:**
+- **max_tokens** restricts the number of tokens to generate
+- **top_p** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
+- **presence_penalty** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
+- **frequency_penalty** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
+- **temperature** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
+- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
+
+**Anthropic:**
+- **system** - see [Anthropic system prompts](https://docs.anthropic.com/en/docs/system-prompts)
+- **max_tokens** restricts the number of tokens to generate
+- **top_p** - see [Anthropic docs](https://docs.anthropic.com/claude/reference/messages_post)
+- **temperature** - see [Anthropic docs](https://docs.anthropic.com/claude/reference/messages_post)
+- **max_requests_per_second** rate limits requests
