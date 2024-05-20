@@ -6,7 +6,7 @@ LSP-AI provides support for the following requests:
 
 LSP-AI also provides the custom capability: `textDocument/generation`
 
-This function has the following signature
+This function takes the following JSON parameters:
 ```
 {
     textDocument: {
