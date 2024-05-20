@@ -194,4 +194,4 @@ The other parameters available are dependent on the backend being used.
 - **max_tokens** restricts the number of tokens to generate
 - **top_p** - see [Anthropic docs](https://docs.anthropic.com/claude/reference/messages_post)
 - **temperature** - see [Anthropic docs](https://docs.anthropic.com/claude/reference/messages_post)
-- **max_requests_per_second** rate limits requests
+- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
