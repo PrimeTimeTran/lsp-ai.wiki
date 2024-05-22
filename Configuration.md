@@ -232,8 +232,66 @@ The other parameters available are dependent on the backend being used.
 ```
 
 ### Chat
+```json
+{
+   "memory":{
+      "file_store":{
+         
+      }
+   },
+   "models":{
+      "model1":{
+         "type":"llamacpp",
+         "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+         "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+         "n_ctx":2048
+      }
+   },
+   "completion":{
+      "model":"model1",
+      "parameters":{
+         "messages":{
+             {
+                 "role": "system",
+                 "content": "{YOUR SYSTEM MESSAGE} See the Prompting wiki section for suggestions"
+              },
+              {
+                 "role": "user",
+                 "content": "{CODE}"
+              }
+         },
+         "max_context":2040,
+         "max_new_tokens":32
+      }
+   }
+}
+```
 
 ### Completion
+```json
+{
+   "memory":{
+      "file_store":{
+         
+      }
+   },
+   "models":{
+      "model1":{
+         "type":"llamacpp",
+         "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+         "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+         "n_ctx":2048
+      }
+   },
+   "completion":{
+      "model":"model1",
+      "parameters":{
+         "max_context":2040,
+         "max_new_tokens":32
+      }
+   }
+}
+```
 
 ## OpenAI Compatible APIs
 
