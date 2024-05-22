@@ -220,9 +220,9 @@ The other parameters available are dependent on the backend being used.
       "model":"model1",
       "parameters":{
          "fim":{
-            "start: ""<｜fim▁begin｜>"",
-            ""middle"": ""<｜fim▁hole｜>"",
-            ""end"": <｜fim▁end｜>"
+            "start": "<｜fim▁begin｜>",
+            "middle": "<｜fim▁hole｜>",
+            "end": "<｜fim▁end｜>"
          },
          "max_context":2040,
          "max_new_tokens":32
