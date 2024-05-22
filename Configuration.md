@@ -242,8 +242,8 @@ The other parameters available are dependent on the backend being used.
    "models":{
       "model1":{
          "type":"llamacpp",
-         "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
-         "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+         "repository":"QuantFactory/Meta-Llama-3-8B-GGUF",
+         "name":"Meta-Llama-3-8B.Q5_K_M.gguf",
          "n_ctx":2048
       }
    },
