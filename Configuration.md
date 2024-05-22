@@ -224,7 +224,7 @@ The other parameters available are dependent on the backend being used.
             "middle": "<｜fim▁hole｜>",
             "end": "<｜fim▁end｜>"
          },
-         "max_context":2040,
+         "max_context":2000,
          "max_new_tokens":32
       }
    }
@@ -260,7 +260,7 @@ The other parameters available are dependent on the backend being used.
                  "content": "{CODE}"
               }
          },
-         "max_context":2040,
+         "max_context":1800,
          "max_new_tokens":32
       }
    }
@@ -286,7 +286,7 @@ The other parameters available are dependent on the backend being used.
    "completion":{
       "model":"model1",
       "parameters":{
-         "max_context":2040,
+         "max_context":2000,
          "max_new_tokens":32
       }
    }
