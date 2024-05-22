@@ -202,28 +202,32 @@ The other parameters available are dependent on the backend being used.
 
 ### FIM
 ```json
-"memory": {
-    "file_store": {}
-},
-"models": {
-    "model1": {
-        "type": "llamacpp",
-        "repository": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
-        "name": "deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
-        "n_ctx": 2048,
-    },
-},
-"completion": {
-    "model": "model1",
-    "parameters": {
-        "fim": {
-            "start: "<｜fim▁begin｜>",
-            "middle": "<｜fim▁hole｜>",
-            "end": <｜fim▁end｜>",
-        },
-        "max_context": 2040,
-        "max_new_tokens": 32,
-    }
+{
+   "memory":{
+      "file_store":{
+         
+      }
+   },
+   "models":{
+      "model1":{
+         "type":"llamacpp",
+         "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+         "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+         "n_ctx":2048
+      }
+   },
+   "completion":{
+      "model":"model1",
+      "parameters":{
+         "fim":{
+            "start: ""<｜fim▁begin｜>"",
+            ""middle"": ""<｜fim▁hole｜>"",
+            ""end"": <｜fim▁end｜>"
+         },
+         "max_context":2040,
+         "max_new_tokens":32
+      }
+   }
 }
 ```
 
