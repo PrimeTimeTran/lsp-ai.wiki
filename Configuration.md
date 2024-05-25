@@ -180,6 +180,8 @@ The other parameters available are dependent on the backend being used.
 
 **llama.cpp:**
 - **max_tokens** restricts the number of tokens the model generates
+- **chat_template** the jinja template to use. Currently we use [MiniJinja](https://docs.rs/minijinja/latest/minijinja/) as the backend.
+- **chat_format** the chat template format to use. This is directly forwarded to llama.cpp's [apply_chat_template function](https://github.com/ggerganov/llama.cpp/wiki/Templates-supported-by-llama_chat_apply_template). 
 
 **OpenAI:**
 - **max_tokens** restricts the number of tokens to generate
@@ -213,7 +215,7 @@ The other parameters available are dependent on the backend being used.
          "type":"llamacpp",
          "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
          "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
-         "n_ctx":2048
+         "n_ctx": 2048
       }
    },
    "completion":{
@@ -224,8 +226,8 @@ The other parameters available are dependent on the backend being used.
             "middle": "<｜fim▁hole｜>",
             "end": "<｜fim▁end｜>"
          },
-         "max_context":2000,
-         "max_new_tokens":32
+         "max_context": 2000,
+         "max_new_tokens": 32
       }
    }
 }
@@ -260,8 +262,8 @@ The other parameters available are dependent on the backend being used.
                  "content": "{CODE}"
               }
          },
-         "max_context":1800,
-         "max_new_tokens":32
+         "max_context": 1800,
+         "max_new_tokens": 32
       }
    }
 }
