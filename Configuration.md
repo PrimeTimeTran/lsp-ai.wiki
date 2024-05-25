@@ -367,8 +367,51 @@ The other parameters available are dependent on the backend being used.
 ```
 
 ### FIM
+```json
+{ 
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "openai",
+      "completions_endpoint": "https://api.fireworks.ai/inference/v1/completions",
+      "model":  "accounts/fireworks/models/starcoder-16b",
+      "auth_token_env_var_name": "FIREWORKS_API_KEY"
+    }
+  },
+  "completion": {
+    "max_context": 2048,
+    "max_new_tokens": 128,
+    "fim": {
+      "start": "<fim_prefix>",
+      "middel": "<fim_middle>",
+      "end": "<fim_suffix>"
+    }
+  }
+}
+```
 
 ### Completion
+```json
+{ 
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "openai",
+      "completions_endpoint": "https://api.fireworks.ai/inference/v1/completions",
+      "model":  "accounts/fireworks/models/starcoder-16b",
+      "auth_token_env_var_name": "FIREWORKS_API_KEY"
+    }
+  },
+  "completion": {
+    "max_context": 2048,
+    "max_new_tokens": 128
+  }
+}
+```
 
 ## Anthropic Compatible APIs
 
