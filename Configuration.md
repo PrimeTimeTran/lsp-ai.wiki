@@ -303,6 +303,7 @@ The other parameters available are dependent on the backend being used.
   },
   "models": {
     "model1": {
+      "type": "openai",
       "chat_endpoint": "https://api.openai.com/v1/chat/completions",
       "model": "gpt-4o",
       "auth_token_env_var_name": "OPENAI_API_KEY"
