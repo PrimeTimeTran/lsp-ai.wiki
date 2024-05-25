@@ -297,7 +297,8 @@ The other parameters available are dependent on the backend being used.
 
 ### Chat
 ```json
-{ "memory": {
+{
+  "memory": {
     "file_store": {}
   },
   "models": {
@@ -354,6 +355,10 @@ The other parameters available are dependent on the backend being used.
       {
         "role": "assistant",
         "content": "def is_even(n):\n    return n % 2 == 0"
+      },
+      {
+        "role": "user",
+        "content": "{CODE}"
       }
     ]
   }
