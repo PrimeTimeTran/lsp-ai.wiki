@@ -45,7 +45,7 @@ If the user is working on the following file with their cursor located right aft
 ```python
 def fib(n):
     if n <= 1:
-        return n
+        return
     else:
         return fib(n-1) + fib(n-2)
 ```
