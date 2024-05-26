@@ -1,6 +1,8 @@
 # Overview
 
-**tldr for this section: `{CODE}` and `{CONTEXT}` are keywords in the messages that are replaced by code and context returned from the memory backend. Note that the `file_store` backend always returns and empty context so if you are using the `file_store` backend, do not include the `{CONTEXT}` keyword.**
+**tldr for this section: `{CODE}` and `{CONTEXT}` are keywords in the messages that are replaced by code and context returned from the memory backend. Note that the `file_store` backend always returns and empty context so if you are using the `file_store` backend, do not include the `{CONTEXT}` keyword.
+
+The `file_store` backend injects `<CURSOR>` in the code at the user's current cursor location.**
 
 There are currently three available prompt formats:
 * Completion
