@@ -22,6 +22,7 @@ Completion and FIM involve no additional prompts from the user. Chat requires th
       "role": "user",
       "content": "{CODE}"
     }
+  ]
 }
 ```
 
