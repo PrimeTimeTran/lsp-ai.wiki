@@ -114,3 +114,7 @@ and assuming the same code as in the section above, the `messages` would be tran
   ]
 }
 ```
+
+## The Transformer Backend converts the messages to text
+
+After replacing the `{CODE}` and `{CONTEXT}` keys, the messages are passed to the backend for final formatting. Typically, api providers like OpenAI handle this automatically and `messages` are just passed as a key in the JSON body. Some backends like llama.cpp require some manual formatting for which we use built in function like llama.cpp's `llama_chat_apply_template` or [MiniJinja](https://docs.rs/minijinja/latest/minijinja/).
