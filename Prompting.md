@@ -30,7 +30,7 @@ Completion and FIM involve no additional prompts from the user. Chat requires th
 There are three steps involved before these messages are passed to the model:
 1. The Memory Backend gets the code and context for the prompt
 2. The `{CODE}` and `{CONTEXT}` keys are replaced with the code and context from the Memory Backend
-3. The Transformer Backend converts the messages to text
+3. The Transformer Backend Formats the Messages
 
 ## 1. The Memory Backend Gets the Code and Context
 When requested, the memory backend returns the following struct:
@@ -115,6 +115,6 @@ and assuming the same code as in the section above, the `messages` would be tran
 }
 ```
 
-## The Transformer Backend converts the messages to text
+## 3. The Transformer Backend Formats the Messages
 
 After replacing the `{CODE}` and `{CONTEXT}` keys, the messages are passed to the backend for final formatting. Typically, api providers like OpenAI handle this automatically and `messages` are just passed as a key in the JSON body. Some backends like llama.cpp require some manual formatting for which we use built in function like llama.cpp's `llama_chat_apply_template` or [MiniJinja](https://docs.rs/minijinja/latest/minijinja/).
