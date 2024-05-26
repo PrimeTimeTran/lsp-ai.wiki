@@ -12,7 +12,6 @@ There are currently three available prompt formats:
 See the Configuration page for how to enable them.
 
 Completion and FIM involve no additional prompts from the user. Chat requires the user to provide some messages like:
-
 ```json
 {
   "messages": [
@@ -33,5 +32,49 @@ There are three steps involved before these messages are passed to the model:
 2. The `{CODE}` and `{CONTEXT}` keys are search and replaced with the code and context from the Memory Backend
 3. The Transformer Backend converts the messages to text
 
-# 1. The Memory Backend Gets the Code and Context
-The memory backend 
+## 1. The Memory Backend Gets the Code and Context
+When requested, the memory backend returns the following struct:
+```rust
+struct Prompt {
+  code: String,
+  context: String
+}
+```
+
+If the user is working on the following file with their cursor located right after the `n` of `return` on line `3`.
+```python
+def fib(n):
+    if n <= 1:
+        return n
+    else:
+        return fib(n-1) + fib(n-2)
+```
+
+The `file_store` backend context is always empty, but the value of `code` will be one of three different formats depending on whether the user has specified Completion, FIM, or Chat.
+
+**Value of `code` for Completion**
+```python
+def fib(n):
+    if n <= 1:
+        return
+```
+
+**Value of `code` for FIM**
+```python
+<fim_prefix>def fib(n):
+    if n <= 1:
+        return<fim_suffix>
+    else:
+        return fib(n-1) + fib(n-2)<fim_middle>
+```
+
+Note that the `<fim_prefix>`, `<fim_suffix>` and `<fim_middle>` are configurable.
+
+**Value of `code` for Chat**
+```python
+def fib(n):
+    if n <= 1:
+        return<CURSOR>
+    else:
+        return fib(n-1) + fib(n-2)
+```
