@@ -15,7 +15,7 @@ LSP-AI also provides the custom capability: `textDocument/generation` which take
         character: 10
     },
     model: "The key of the model to use as specified in `models` in the server initialization parameters",
-    parameters: "The parameters. See https://github.com/SilasMarvin/lsp-ai/wiki/Configuration#completion"
+    parameters: "A JSON object of parameters. See https://github.com/SilasMarvin/lsp-ai/wiki/Configuration#completion"
 }
 ```
 
