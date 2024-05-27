@@ -4,9 +4,7 @@ LSP-AI provides support for the following requests:
 - `textDocument/didChange`
 - `textDocument/rename`
 
-LSP-AI also provides the custom capability: `textDocument/generation`
-
-This function takes the following JSON parameters:
+LSP-AI also provides the custom capability: `textDocument/generation` which takes the following JSON parameters:
 ```
 {
     textDocument: {
