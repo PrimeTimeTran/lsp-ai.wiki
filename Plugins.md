@@ -7,8 +7,8 @@ However, to replicate inline completion like VS Code's copilot plugin, editor sp
 
 Note that the goal behind LSP-AI is to provide shared functionality across all editors for these plugins to take advantage of.
 
-## Plugins
+# Plugins
 
-# VS Code
+## VS Code
 The LSP-AI project maintains an official VS Code plugin. Functionality is currently limited, but it supports inline completion and a custom function `lsp-ai.generation`. 
 
