@@ -1,8 +1,3 @@
 Welcome to the LSP-AI wiki!
 
-Table of Contents:
-- [Installation](https://github.com/SilasMarvin/lsp-ai/wiki/Installation)
-- [Configuration](https://github.com/SilasMarvin/lsp-ai/wiki/Configuration)
-- [Server Capabilities and Functions](https://github.com/SilasMarvin/lsp-ai/wiki/Server-Capabilities-and-Functions)
-- Plugins
-- Debugging
+This project is a work in progress. Please create issues and / or contribute where content is lacking.
