@@ -10,7 +10,7 @@ This function takes the following JSON parameters:
 ```
 {
     textDocument: {
-        uri: "Some uri like: file://home/silas/test.txt/"
+        uri: "file://home/silas/test.txt/"
     },
     position: {
         line: 0,
