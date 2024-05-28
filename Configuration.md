@@ -353,65 +353,67 @@ The other parameters available are dependent on the backend being used.
   },
   "completion": {
     "model": "model1",
-    "max_context": 2048,
-    "max_new_tokens": 128,
-    "messages": [
-      {
-        "role": "system",
-        "content": "Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses."
-      },
-      {
-        "role": "user",
-        "content": "def greet(name):\n    print(f\"Hello, {<CURSOR>}\")"
-      },
-      {
-        "role": "assistant",
-        "content": "name"
-      },
-      {
-        "role": "user",
-        "content": "function sum(a, b) {\n    return a + <CURSOR>;\n}"
-      },
-      {
-        "role": "assistant",
-        "content": "b"
-      },
-      {
-        "role": "user",
-        "content": "fn multiply(a: i32, b: i32) -> i32 {\n    a * <CURSOR>\n}"
-      },
-      {
-        "role": "assistant",
-        "content": "b"
-      },
-      {
-        "role": "user",
-        "content": "# <CURSOR>\ndef add(a, b):\n    return a + b"
-      },
-      {
-        "role": "assistant",
-        "content": "Adds two numbers"
-      },
-      {
-        "role": "user",
-        "content": "# This function checks if a number is even\n<CURSOR>"
-      },
-      {
-        "role": "assistant",
-        "content": "def is_even(n):\n    return n % 2 == 0"
-      },
-      {
-        "role": "user",
-        "content": "{CODE}"
-      }
-    ]
+    "parameters": {
+      "max_context": 2048,
+      "max_new_tokens": 128,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses."
+        },
+        {
+          "role": "user",
+          "content": "def greet(name):\n    print(f\"Hello, {<CURSOR>}\")"
+        },
+        {
+          "role": "assistant",
+          "content": "name"
+        },
+        {
+          "role": "user",
+          "content": "function sum(a, b) {\n    return a + <CURSOR>;\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "fn multiply(a: i32, b: i32) -> i32 {\n    a * <CURSOR>\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "# <CURSOR>\ndef add(a, b):\n    return a + b"
+        },
+        {
+          "role": "assistant",
+          "content": "Adds two numbers"
+        },
+        {
+          "role": "user",
+          "content": "# This function checks if a number is even\n<CURSOR>"
+        },
+        {
+          "role": "assistant",
+          "content": "def is_even(n):\n    return n % 2 == 0"
+        },
+        {
+          "role": "user",
+          "content": "{CODE}"
+        }
+      ]
+    }
   }
 }
 ```
 
 ### FIM
 ```json
-{ 
+{
   "memory": {
     "file_store": {}
   },
@@ -419,18 +421,20 @@ The other parameters available are dependent on the backend being used.
     "model1": {
       "type": "openai",
       "completions_endpoint": "https://api.fireworks.ai/inference/v1/completions",
-      "model":  "accounts/fireworks/models/starcoder-16b",
+      "model": "accounts/fireworks/models/starcoder-16b",
       "auth_token_env_var_name": "FIREWORKS_API_KEY"
     }
   },
   "completion": {
     "model": "model1",
-    "max_context": 2048,
-    "max_new_tokens": 128,
-    "fim": {
-      "start": "<fim_prefix>",
-      "middel": "<fim_middle>",
-      "end": "<fim_suffix>"
+    "parameters": {
+      "max_context": 2048,
+      "max_new_tokens": 128,
+      "fim": {
+        "start": "<fim_prefix>",
+        "middel": "<fim_middle>",
+        "end": "<fim_suffix>"
+      }
     }
   }
 }
@@ -438,7 +442,7 @@ The other parameters available are dependent on the backend being used.
 
 ### Completion
 ```json
-{ 
+{
   "memory": {
     "file_store": {}
   },
@@ -446,14 +450,16 @@ The other parameters available are dependent on the backend being used.
     "model1": {
       "type": "openai",
       "completions_endpoint": "https://api.fireworks.ai/inference/v1/completions",
-      "model":  "accounts/fireworks/models/starcoder-16b",
+      "model": "accounts/fireworks/models/starcoder-16b",
       "auth_token_env_var_name": "FIREWORKS_API_KEY"
     }
   },
   "completion": {
     "model": "model1",
-    "max_context": 2048,
-    "max_new_tokens": 128
+    "parameters": {
+      "max_context": 2048,
+      "max_new_tokens": 128
+    }
   }
 }
 ```
@@ -476,55 +482,57 @@ The other parameters available are dependent on the backend being used.
   },
   "completion": {
     "model": "model1",
-    "max_context": 2048,
-    "max_new_tokens": 128,
-    "system": "Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses."
-    "messages": [
-      {
-        "role": "user",
-        "content": "def greet(name):\n    print(f\"Hello, {<CURSOR>}\")"
-      },
-      {
-        "role": "assistant",
-        "content": "name"
-      },
-      {
-        "role": "user",
-        "content": "function sum(a, b) {\n    return a + <CURSOR>;\n}"
-      },
-      {
-        "role": "assistant",
-        "content": "b"
-      },
-      {
-        "role": "user",
-        "content": "fn multiply(a: i32, b: i32) -> i32 {\n    a * <CURSOR>\n}"
-      },
-      {
-        "role": "assistant",
-        "content": "b"
-      },
-      {
-        "role": "user",
-        "content": "# <CURSOR>\ndef add(a, b):\n    return a + b"
-      },
-      {
-        "role": "assistant",
-        "content": "Adds two numbers"
-      },
-      {
-        "role": "user",
-        "content": "# This function checks if a number is even\n<CURSOR>"
-      },
-      {
-        "role": "assistant",
-        "content": "def is_even(n):\n    return n % 2 == 0"
-      },
-      {
-        "role": "user",
-        "content": "{CODE}"
-      }
-    ]
+    "parameters": {
+      "max_context": 2048,
+      "max_new_tokens": 128,
+      "system": "Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "def greet(name):\n    print(f\"Hello, {<CURSOR>}\")"
+        },
+        {
+          "role": "assistant",
+          "content": "name"
+        },
+        {
+          "role": "user",
+          "content": "function sum(a, b) {\n    return a + <CURSOR>;\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "fn multiply(a: i32, b: i32) -> i32 {\n    a * <CURSOR>\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "# <CURSOR>\ndef add(a, b):\n    return a + b"
+        },
+        {
+          "role": "assistant",
+          "content": "Adds two numbers"
+        },
+        {
+          "role": "user",
+          "content": "# This function checks if a number is even\n<CURSOR>"
+        },
+        {
+          "role": "assistant",
+          "content": "def is_even(n):\n    return n % 2 == 0"
+        },
+        {
+          "role": "user",
+          "content": "{CODE}"
+        }
+      ]
+    }
   }
 }
 ```
