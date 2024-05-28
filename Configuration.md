@@ -352,6 +352,7 @@ The other parameters available are dependent on the backend being used.
     }
   },
   "completion": {
+    "model": "model1",
     "max_context": 2048,
     "max_new_tokens": 128,
     "messages": [
@@ -423,6 +424,7 @@ The other parameters available are dependent on the backend being used.
     }
   },
   "completion": {
+    "model": "model1",
     "max_context": 2048,
     "max_new_tokens": 128,
     "fim": {
@@ -449,6 +451,7 @@ The other parameters available are dependent on the backend being used.
     }
   },
   "completion": {
+    "model": "model1",
     "max_context": 2048,
     "max_new_tokens": 128
   }
@@ -472,6 +475,7 @@ The other parameters available are dependent on the backend being used.
     }
   },
   "completion": {
+    "model": "model1",
     "max_context": 2048,
     "max_new_tokens": 128,
     "system": "Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses."
