@@ -432,7 +432,7 @@ The other parameters available are dependent on the backend being used.
       "max_new_tokens": 128,
       "fim": {
         "start": "<fim_prefix>",
-        "middel": "<fim_middle>",
+        "middle": "<fim_middle>",
         "end": "<fim_suffix>"
       }
     }
