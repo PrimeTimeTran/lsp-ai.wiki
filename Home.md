@@ -12,4 +12,4 @@ Next see if there are plugins available for your editor. The list of supported p
 
 If you installed a plugin, follow the plugins guide for further configuration. If you did not install a plugin and instead want to the language server directly, read on how to setup a language server for your editor. For example, [the helix editor has a great guide on adding language servers](https://docs.helix-editor.com/languages.html).
 
-After reading on how to setup a language server for your editor, set it up! Make sure to pass the configuration for the LSP-AI as server initialization options. You can find example configurations in the [configuration section of the wiki](https://github.com/SilasMarvin/lsp-ai/wiki/Configuration#example-configurations). 
+After reading on how to setup a language server for your editor, set it up! Make sure to pass the configuration for the LSP-AI as server initialization options. You can find full example configurations in the [configuration section of the wiki](https://github.com/SilasMarvin/lsp-ai/wiki/Configuration#example-configurations). 
