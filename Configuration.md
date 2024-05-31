@@ -22,7 +22,7 @@ There will soon be more options that allow for the usage of vector storage backe
 
 At server initialization, LSP-AI configures models per the `models` key specification. These models are then used during `textDocument/completion` and `textDocument/generation` requests. 
 
-There are three different types of configurable models:
+There are currently four different types of configurable models:
 - llama.cpp models
 - OpenAI API compatible models
 - Anthropic API compatible models
@@ -105,7 +105,7 @@ Parameters:
 
 ### Mistral FIM Compatible APIs
 
-LSP-AI works with any Mistral AI FIM compatible API. This means LSP-AI will work with Mistral FIM API models and any other models that use the same API.
+LSP-AI works with any Mistral AI FIM compatible API. This means LSP-AI will work with Mistral FIM API models and any other models that use the same FIM API.
 
 Using an API provider means parts of your code may be sent to the provider in the form of a LLM prompt. **If you do not want to potentially expose your code to 3rd parties we recommend using the llama.cpp backend.** 
 
