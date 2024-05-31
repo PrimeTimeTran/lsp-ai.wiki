@@ -226,6 +226,13 @@ The other parameters available are dependent on the backend being used.
 - **temperature** - see [Anthropic docs](https://docs.anthropic.com/claude/reference/messages_post)
 - **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
+**Mistral FIM:**
+- **max_tokens** restricts the number of tokens to generate
+- **min_tokens** - the minimum number of tokens to generate
+- **temperature** - see [Mistral AI docs](https://docs.mistral.ai/api/#operation/createFIMCompletion)
+- **top_p** - see [Mistral AI docs](https://docs.mistral.ai/api/#operation/createFIMCompletion)
+- **stop** - see [Mistral AI docs](https://docs.mistral.ai/api/#operation/createFIMCompletion)
+
 # Example Configurations
 
 ## llama.cpp
