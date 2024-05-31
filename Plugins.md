@@ -64,8 +64,8 @@ Here is an example using llama.cpp as the backend.
     "models": {
       "model1": {
         "type": "llama_cpp",
-        "repository": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
-        "name": "deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+        "repository": "stabilityai/stable-code-3b",
+        "name": "stable-code-3b-Q5_K_M.gguf",
         "n_ctx": 2048
       }
     }
@@ -74,9 +74,9 @@ Here is an example using llama.cpp as the backend.
     "model": "model1",
     "parameters": {
       "fim": {
-        "start": "<｜fim▁begin｜>",
-        "middle": "<｜fim▁hole｜>",
-        "end": "<｜fim▁end｜>"
+        "start": "<fim_prefix>",
+        "middle": "<fim_suffix>",
+        "end": "<fim_middle>"
       },
       "max_context": 2000,
       "max_new_tokens": 32
