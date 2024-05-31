@@ -19,14 +19,94 @@ You do not need to configure `completion` for this plugin as does not use the la
 By default the VS Code plugin uses OpenAI and gpt-4o for completions. This is completely customizable. Here is an example of changing the default prompts used with gpt-4o.
 
 ```json
+{
+  "lsp-ai.serverConfiguration": {
+    "memory": {
+      "file_store": {}
+    },
+    "models": {
+      "model1": {
+        "type": "openai",
+        "chat_endpoint": "https://api.openai.com/v1/chat/completions",
+        "model": "gpt-4o",
+        "auth_token_env_var_name": "OPENAI_API_KEY"
+      }
+    }
+  },
+  "lsp-ai.generationConfiguration": {
+    "model": "model1",
+    "parameters": {
+      "max_tokens": 128,
+      "max_context": 1024,
+      "messages": [
+        {
+          "role": "system",
+          "content": "SOME CUSTOM SYSTEM MESSAGE"
+        },
+        {
+          "role": "user",
+          "content": "SOME CUSTOM USER MESSAGE WITH THE {CODE}"
+        }
+      ]
+    }
+  }
+}
 ```
 
 Here is an example using llama.cpp as the backend.
 
 ```json
+{
+  "lsp-ai.serverConfiguration": {
+    "memory": {
+      "file_store": {}
+    },
+    "models": {
+      "model1": {
+        "type": "llama_cpp",
+        "repository": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+        "name": "deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+        "n_ctx": 2048
+      }
+    }
+  },
+  "lsp-ai.generationConfiguration": {
+    "model": "model1",
+    "parameters": {
+      "fim": {
+        "start": "<｜fim▁begin｜>",
+        "middle": "<｜fim▁hole｜>",
+        "end": "<｜fim▁end｜>"
+      },
+      "max_context": 2000,
+      "max_new_tokens": 32
+    }
+  }
+}
 ```
 
 Here is an example using Mistral AI FIM.
 
 ```json
+{
+  "lsp-ai.serverConfiguration": {
+    "memory": {
+      "file_store": {}
+    },
+    "models": {
+      "model1": {
+        "type": "mistral_fim",
+        "fim_endpoint": "https://api.mistral.ai/v1/fim/completions",
+        "model": "codestral-latest",
+        "auth_token_env_var_name": "MISTRAL_API_KEY"
+      }
+    }
+  },
+  "lsp-ai.generationConfiguration": {
+    "model": "model1",
+    "parameters": {
+      "max_tokens": 32
+    }
+  }
+}
 ```
