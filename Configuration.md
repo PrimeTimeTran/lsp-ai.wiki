@@ -10,9 +10,9 @@ LSP-AI is configured by passing `initializationOptions` to the language server a
 LSP-AI keeps track of the text in all opened files during the editor session and builds prompts using this text. The `memory` key configures the method LSP-AI uses to track text and build prompts. Currently an empty `file_store` object is only one valid option for `memory`:
 ```json
 {
-    "memory": {
-        "file_store": {}
-    }
+  "memory": {
+    "file_store": {}
+  }
 }
 ```
 
@@ -34,15 +34,15 @@ LSP-AI binds directly to the llama.cpp library and runs LLMs locally.
 
 ```json
 {
-    "models": {
-        "model1": {
-            "type": "llama_cpp",
-            "repository": "stabilityai/stable-code-3b",
-            "name": "stable-code-3b-Q5_K_M.gguf",
-            "n_ctx": 2048,
-            "n_gpu_layers": 1000
-        }
+  "models": {
+    "model1": {
+      "type": "llama_cpp",
+      "repository": "stabilityai/stable-code-3b",
+      "name": "stable-code-3b-Q5_K_M.gguf",
+      "n_ctx": 2048,
+      "n_gpu_layers": 1000
     }
+  }
 }
 ```
 
@@ -60,14 +60,14 @@ Using an API provider means parts of your code may be sent to the provider in th
 
 ```json
 {
-    "models": {
-        "model1": {
-            "type": "open_ai",
-            "completions_endpoint": "https://api.groq.com/openai/v1/chat/completions",
-            "model": "llama3-70b-8192",
-            "auth_token_env_var_name": "GROQ_API_KEY",
-        }
+  "models": {
+    "model1": {
+      "type": "open_ai",
+      "chat_endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "model": "llama3-70b-8192",
+      "auth_token_env_var_name": "GROQ_API_KEY"
     }
+  }
 }
 ```
 
@@ -87,14 +87,14 @@ Using an API provider means parts of your code may be sent to the provider in th
 
 ```json
 {
-    "models": {
-        "model1": {
-            "type": "open_ai",
-            "completions_endpoint": "https://api.groq.com/openai/v1/chat/completions",
-            "model": "llama3-70b-8192",
-            "auth_token_env_var_name": "GROQ_API_KEY",
-        }
+  "models": {
+    "model1": {
+      "type": "anthropic",
+      "chat_endpoint": "https://api.anthropic.com/v1/messages",
+      "model": "claude-3-haiku-20240307",
+      "auth_token_env_var_name": "ANTHROPIC_API_KEY"
     }
+  }
 }
 ```
 
@@ -113,14 +113,14 @@ Using an API provider means parts of your code may be sent to the provider in th
 
 ```json
 {
-    "models": {
-        "model1": {
-            "type": "mistral_fim",
-            "fim_endpoint": "https://api.mistral.ai/v1/fim/completion",
-            "model": "codestral-latest",
-            "auth_token_env_var_name": "MISTRAL_API_KEY",
-        }
+  "models": {
+    "model1": {
+      "type": "mistral_fim",
+      "fim_endpoint": "https://api.mistral.ai/v1/fim/completion",
+      "model": "codestral-latest",
+      "auth_token_env_var_name": "MISTRAL_API_KEY"
     }
+  }
 }
 ```
 
@@ -137,10 +137,10 @@ LSP-AI is a language server that provides support for completions. To use this f
 
 ```json
 {
-    "completion": {
-        "model": "model1",
-        "parameters": {}
-    }
+  "completion": {
+    "model": "model1",
+    "parameters": {}
+  }
 }
 ```
 
@@ -154,22 +154,22 @@ Chat is enabled by supplying the `messages` key in the `parameters` object.
 
 ```json
 {
-    "completion": {
-        "model": "model1",
-        "parameters": {
-            "messages": [
-                {
-                    "role": "system",
-                    "content": "Test",
-                },
-                {
-                    "role": "user",
-                    "content": "Test {CONTEXT} - {CODE}"
-                }
-            ],
-            "max_context_size": 1024
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Test"
+        },
+        {
+          "role": "user",
+          "content": "Test {CONTEXT} - {CODE}"
         }
+      ],
+      "max_context_size": 1024
     }
+  }
 }
 ```
 
@@ -183,17 +183,17 @@ FIM is enabled by supplying the `fim` key in the `parameters` object.
 
 ```json
 {
-    "completion": {
-        "model": "model1",
-        "parameters": {
-            "fim": {
-                "start": "<fim_prefix>",
-                "middle": "<fim_suffix>",
-                "end": "<fim_middle>"
-            },
-            "max_context_size": 1024
-        }
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "fim": {
+        "start": "<fim_prefix>",
+        "middle": "<fim_suffix>",
+        "end": "<fim_middle>"
+      },
+      "max_context_size": 1024
     }
+  }
 }
 ```
 
@@ -241,133 +241,127 @@ The other parameters available are dependent on the backend being used.
 ### FIM
 ```json
 {
-   "memory":{
-      "file_store":{
-         
-      }
-   },
-   "models":{
-      "model1":{
-         "type":"llama_cpp",
-         "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
-         "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
-         "n_ctx": 2048
-      }
-   },
-   "completion":{
-      "model":"model1",
-      "parameters":{
-         "fim":{
-            "start": "<｜fim▁begin｜>",
-            "middle": "<｜fim▁hole｜>",
-            "end": "<｜fim▁end｜>"
-         },
-         "max_context": 2000,
-         "max_new_tokens": 32
-      }
-   }
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "llama_cpp",
+      "repository": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+      "name": "deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+      "n_ctx": 2048
+    }
+  },
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "fim": {
+        "start": "<｜fim▁begin｜>",
+        "middle": "<｜fim▁hole｜>",
+        "end": "<｜fim▁end｜>"
+      },
+      "max_context": 2000,
+      "max_new_tokens": 32
+    }
+  }
 }
 ```
 
 ### Chat
 ```json
 {
-   "memory":{
-      "file_store": {
-         
-      }
-   },
-   "models":{
-      "model1":{
-         "type": "llama_cpp",
-         "repository": "QuantFactory/Meta-Llama-3-70B-Instruct-GGUF-v2",
-         "name": "Meta-Llama-3-70B-Instruct-v2.Q5_K_M.gguf",
-         "n_ctx": 2048
-      }
-   },
-   "completion":{
-      "model": "model1",
-      "parameters": {
-         "max_context": 1800,
-         "max_tokens": 32,
-         "messages": [
-            {
-               "role":"system",
-               "content":"Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses."
-            },
-            {
-               "role": "user",
-               "content": "def greet(name):\n    print(f\"Hello, {<CURSOR>}\")"
-            },
-            {
-               "role": "assistant",
-               "content": "name"
-            },
-            {
-               "role": "user",
-               "content": "function sum(a, b) {\n    return a + <CURSOR>;\n}"
-            },
-            {
-               "role": "assistant",
-               "content": "b"
-            },
-            {
-               "role": "user",
-               "content": "fn multiply(a: i32, b: i32) -> i32 {\n    a * <CURSOR>\n}"
-            },
-            {
-               "role": "assistant",
-               "content": "b"
-            },
-            {
-               "role": "user",
-               "content": "# <CURSOR>\ndef add(a, b):\n    return a + b"
-            },
-            {
-               "role": "assistant",
-               "content": "Adds two numbers"
-            },
-            {
-               "role": "user",
-               "content": "# This function checks if a number is even\n<CURSOR>"
-            },
-            {
-               "role": "assistant",
-               "content": "def is_even(n):\n    return n % 2 == 0"
-            },
-            {
-               "role": "user",
-               "content": "{CODE}"
-            }
-         ]
-      }
-   }
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "llama_cpp",
+      "repository": "QuantFactory/Meta-Llama-3-70B-Instruct-GGUF-v2",
+      "name": "Meta-Llama-3-70B-Instruct-v2.Q5_K_M.gguf",
+      "n_ctx": 2048
+    }
+  },
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "max_context": 1800,
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses."
+        },
+        {
+          "role": "user",
+          "content": "def greet(name):\n    print(f\"Hello, {<CURSOR>}\")"
+        },
+        {
+          "role": "assistant",
+          "content": "name"
+        },
+        {
+          "role": "user",
+          "content": "function sum(a, b) {\n    return a + <CURSOR>;\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "fn multiply(a: i32, b: i32) -> i32 {\n    a * <CURSOR>\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "# <CURSOR>\ndef add(a, b):\n    return a + b"
+        },
+        {
+          "role": "assistant",
+          "content": "Adds two numbers"
+        },
+        {
+          "role": "user",
+          "content": "# This function checks if a number is even\n<CURSOR>"
+        },
+        {
+          "role": "assistant",
+          "content": "def is_even(n):\n    return n % 2 == 0"
+        },
+        {
+          "role": "user",
+          "content": "{CODE}"
+        }
+      ]
+    }
+  }
 }
 ```
 
 ### Completion
 ```json
 {
-   "memory":{
-      "file_store":{
-         
-      }
-   },
-   "models":{
-      "model1":{
-         "type":"llama_cpp",
-         "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
-         "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
-         "n_ctx":2048
-      }
-   },
-   "completion":{
-      "model":"model1",
-      "parameters":{
-         "max_context":2000,
-         "max_new_tokens":32
-      }
-   }
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "llama_cpp",
+      "repository": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
+      "name": "deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
+      "n_ctx": 2048
+    }
+  },
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "max_context": 2000,
+      "max_new_tokens": 32
+    }
+  }
 }
 ```
 
@@ -583,14 +577,17 @@ The other parameters available are dependent on the backend being used.
   },
   "models": {
     "model1": {
-      "type": "anthropic",
-      "chat_endpoint": "https://api.anthropic.com/v1/messages",
-      "model": "claude-3-haiku-20240307",
-      "auth_token_env_var_name": "ANTHROPIC_API_KEY"
+      "type": "mistral_fim",
+      "fim_endpoint": "https://api.mistral.ai/v1/fim/completion",
+      "model": "codestral-latest",
+      "auth_token_env_var_name": "MISTRAL_API_KEY"
     }
   },
   "completion": {
-
+    "model": "model1",
+    "parameters": {
+      "max_tokens": 64
+    }
   }
 }
 ```
