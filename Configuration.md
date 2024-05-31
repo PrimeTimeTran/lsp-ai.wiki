@@ -199,7 +199,7 @@ FIM is enabled by supplying the `fim` key in the `parameters` object.
 
 With the `file_store` backend, this will prepend `start`, insert `middle` at the cursor, and append `end` to the code around the cursor.
 
-**Note that the Mistral AI FIM API compatible models don't require the `fim` parameters. Instead, when using `mistral_fim` models, FIM is enabled automatically and we do not do augment the code with special FIM tokens as the API itself presumably handles this.**
+**Note that Mistral AI FIM API compatible models don't require the `fim` parameters. Instead, when using `mistral_fim` models, FIM is enabled automatically and we do not do augment the code with special FIM tokens as the API itself presumably handles this.**
 
 ### Text Completion
 
