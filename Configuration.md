@@ -24,8 +24,9 @@ At server initialization, LSP-AI configures models per the `models` key specific
 
 There are three different types of configurable models:
 - llama.cpp models
-- OpenAI compatible API models
-- AnthropicAI compatible models
+- OpenAI API compatible models
+- Anthropic API compatible models
+- Mistral AI API compatible models
 
 ### llama.cpp
 
@@ -98,6 +99,31 @@ Using an API provider means parts of your code may be sent to the provider in th
 
 Parameters:
 - **chat_endpoint** is the endpoint for chat completion
+- **model** specifies which model to use
+- **auth_token_env_var_name** is the environment variable name to get the authentication token from. See `auth_token` for more authentication options
+- **auth_token** is the authentication token to use. This can be used in place of `auth_token_env_var_name`
+
+### Mistral FIM Compatible APIs
+
+LSP-AI works with any Mistral AI FIM compatible API. This means LSP-AI will work with Mistral FIM API models and any other models that use the same API.
+
+Using an API provider means parts of your code may be sent to the provider in the form of a LLM prompt. **If you do not want to potentially expose your code to 3rd parties we recommend using the llama.cpp backend.** 
+
+```json
+{
+    "models": {
+        "model1": {
+            "type": "mistral_fim",
+            "fim_endpoint": "https://api.mistral.ai/v1/fim/completion",
+            "model": "codestral-latest",
+            "auth_token_env_var_name": "MISTRAL_API_KEY",
+        }
+    }
+}
+```
+
+Parameters:
+- **fim_endpoint** is the endpoint for FIM
 - **model** specifies which model to use
 - **auth_token_env_var_name** is the environment variable name to get the authentication token from. See `auth_token` for more authentication options
 - **auth_token** is the authentication token to use. This can be used in place of `auth_token_env_var_name`
