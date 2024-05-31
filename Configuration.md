@@ -77,6 +77,7 @@ Parameters:
 - **model** specifies which model to use
 - **auth_token_env_var_name** is the environment variable name to get the authentication token from. See `auth_token` for more authentication options
 - **auth_token** is the authentication token to use. This can be used in place of `auth_token_env_var_name`
+- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
 ### Anthropic Compatible APIs
 
@@ -102,6 +103,7 @@ Parameters:
 - **model** specifies which model to use
 - **auth_token_env_var_name** is the environment variable name to get the authentication token from. See `auth_token` for more authentication options
 - **auth_token** is the authentication token to use. This can be used in place of `auth_token_env_var_name`
+- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
 ### Mistral FIM Compatible APIs
 
@@ -127,6 +129,7 @@ Parameters:
 - **model** specifies which model to use
 - **auth_token_env_var_name** is the environment variable name to get the authentication token from. See `auth_token` for more authentication options
 - **auth_token** is the authentication token to use. This can be used in place of `auth_token_env_var_name`
+- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
 ## Completion
 
@@ -217,14 +220,12 @@ The other parameters available are dependent on the backend being used.
 - **presence_penalty** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
 - **frequency_penalty** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
 - **temperature** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
-- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
 **Anthropic:**
 - **system** - see [Anthropic system prompts](https://docs.anthropic.com/en/docs/system-prompts)
 - **max_tokens** restricts the number of tokens to generate
 - **top_p** - see [Anthropic docs](https://docs.anthropic.com/claude/reference/messages_post)
 - **temperature** - see [Anthropic docs](https://docs.anthropic.com/claude/reference/messages_post)
-- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
 **Mistral FIM:**
 - **max_tokens** restricts the number of tokens to generate
