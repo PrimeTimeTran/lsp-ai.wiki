@@ -35,7 +35,7 @@ LSP-AI binds directly to the llama.cpp library and runs LLMs locally.
 {
     "models": {
         "model1": {
-            "type": "llamacpp",
+            "type": "llama_cpp",
             "repository": "stabilityai/stable-code-3b",
             "name": "stable-code-3b-Q5_K_M.gguf",
             "n_ctx": 2048,
@@ -61,7 +61,7 @@ Using an API provider means parts of your code may be sent to the provider in th
 {
     "models": {
         "model1": {
-            "type": "openai",
+            "type": "open_ai",
             "completions_endpoint": "https://api.groq.com/openai/v1/chat/completions",
             "model": "llama3-70b-8192",
             "auth_token_env_var_name": "GROQ_API_KEY",
@@ -87,7 +87,7 @@ Using an API provider means parts of your code may be sent to the provider in th
 {
     "models": {
         "model1": {
-            "type": "openai",
+            "type": "open_ai",
             "completions_endpoint": "https://api.groq.com/openai/v1/chat/completions",
             "model": "llama3-70b-8192",
             "auth_token_env_var_name": "GROQ_API_KEY",
@@ -212,7 +212,7 @@ The other parameters available are dependent on the backend being used.
    },
    "models":{
       "model1":{
-         "type":"llamacpp",
+         "type":"llama_cpp",
          "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
          "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
          "n_ctx": 2048
@@ -243,7 +243,7 @@ The other parameters available are dependent on the backend being used.
    },
    "models":{
       "model1":{
-         "type": "llamacpp",
+         "type": "llama_cpp",
          "repository": "QuantFactory/Meta-Llama-3-70B-Instruct-GGUF-v2",
          "name": "Meta-Llama-3-70B-Instruct-v2.Q5_K_M.gguf",
          "n_ctx": 2048
@@ -319,7 +319,7 @@ The other parameters available are dependent on the backend being used.
    },
    "models":{
       "model1":{
-         "type":"llamacpp",
+         "type":"llama_cpp",
          "repository":"TheBloke/deepseek-coder-6.7B-instruct-GGUF",
          "name":"deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
          "n_ctx":2048
@@ -345,7 +345,7 @@ The other parameters available are dependent on the backend being used.
   },
   "models": {
     "model1": {
-      "type": "openai",
+      "type": "open_ai",
       "chat_endpoint": "https://api.openai.com/v1/chat/completions",
       "model": "gpt-4o",
       "auth_token_env_var_name": "OPENAI_API_KEY"
@@ -419,7 +419,7 @@ The other parameters available are dependent on the backend being used.
   },
   "models": {
     "model1": {
-      "type": "openai",
+      "type": "open_ai",
       "completions_endpoint": "https://api.fireworks.ai/inference/v1/completions",
       "model": "accounts/fireworks/models/starcoder-16b",
       "auth_token_env_var_name": "FIREWORKS_API_KEY"
@@ -448,7 +448,7 @@ The other parameters available are dependent on the backend being used.
   },
   "models": {
     "model1": {
-      "type": "openai",
+      "type": "open_ai",
       "completions_endpoint": "https://api.fireworks.ai/inference/v1/completions",
       "model": "accounts/fireworks/models/starcoder-16b",
       "auth_token_env_var_name": "FIREWORKS_API_KEY"
