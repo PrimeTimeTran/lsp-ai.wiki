@@ -572,3 +572,25 @@ The other parameters available are dependent on the backend being used.
   }
 }
 ```
+
+## Mistral FIM Compatible APIs
+
+### FIM
+```json
+{
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "anthropic",
+      "chat_endpoint": "https://api.anthropic.com/v1/messages",
+      "model": "claude-3-haiku-20240307",
+      "auth_token_env_var_name": "ANTHROPIC_API_KEY"
+    }
+  },
+  "completion": {
+
+  }
+}
+```
