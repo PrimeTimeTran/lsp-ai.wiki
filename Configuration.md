@@ -28,6 +28,8 @@ There are currently four different types of configurable models:
 - Anthropic API compatible models
 - Mistral AI API compatible models
 
+The type of model is specified by setting the `type` parameter.
+
 ### llama.cpp
 
 LSP-AI binds directly to the llama.cpp library and runs LLMs locally.
@@ -51,6 +53,7 @@ Parameters:
 - **name** the name of the model file
 - **n_ctx** the maximum number of tokens the model can process at once
 - **n_gpu_layers** the number of layers to offload onto the GPU
+- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
 ### OpenAI Compatible APIs
 
