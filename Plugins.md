@@ -5,7 +5,7 @@ By default it provides `textDocument/completion` capabilities which is enough fo
 
 However, to replicate inline completion like VS Code's copilot plugin, editor specific plugins must typically be written.
 
-Note that the goal behind LSP-AI is to provide shared functionality across all editors for these plugins to take advantage of.
+Note that the goal behind LSP-AI is to provide shared functionality that editor specific plugins can take advantage of.
 
 # Plugins
 
