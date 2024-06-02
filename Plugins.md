@@ -18,7 +18,7 @@ Make sure to set `Quick Suggestions` `other` option to `inline` as depicted belo
 
 ![Which settings to edit](https://github.com/SilasMarvin/lsp-ai/blob/main/docs/assets/VS-Code-quick-editor-setttings.jpg)
 
-** By default this plugin uses OpenAI with `gpt-4o` as the backend for completion. For this to work, please set the `OPENAI_API_KEY` env variable, or use a different configuration as outlined before. **
+**By default this plugin uses OpenAI with `gpt-4o` as the backend for completion. For this to work, please set the `OPENAI_API_KEY` env variable, or use a different configuration as outlined before.**
 
 ### Configuration Examples
 
