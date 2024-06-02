@@ -12,13 +12,13 @@ Note that the goal behind LSP-AI is to provide shared functionality that editor 
 ## VS Code
 The LSP-AI project maintains an official VS Code plugin. Functionality is currently limited, but it supports inline completion and a custom function `lsp-ai.generation`.
 
+**By default this plugin uses OpenAI with `gpt-4o` as the backend for completion. For this to work, please set the `OPENAI_API_KEY` env variable, or use a different configuration as outlined before.**
+
 You do not need to configure `completion` for this plugin as does not use the language server completion capabilities at all. Instead the plugin uses [the custom `textDocument/generation` function](https://github.com/SilasMarvin/lsp-ai/wiki/Server-Capabilities-and-Functions).
 
 Make sure to set `Quick Suggestions` `other` option to `inline` as depicted below. You may also want to edit the `Quick Suggestions Delay` option.
 
 ![Which settings to edit](https://github.com/SilasMarvin/lsp-ai/blob/main/docs/assets/VS-Code-quick-editor-setttings.jpg)
-
-**By default this plugin uses OpenAI with `gpt-4o` as the backend for completion. For this to work, please set the `OPENAI_API_KEY` env variable, or use a different configuration as outlined before.**
 
 ### Configuration Examples
 
