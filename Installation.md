@@ -1,4 +1,8 @@
 LSP-AI is entirely written in Rust. Install it on any platform with [cargo](https://doc.rust-lang.org/cargo/). Be sure to first install rust with [rustup](https://rustup.rs/).
+
+**Run one of the following installation commands:**
+
+To install it without `llama_cpp` support.
 ```bash
 cargo install lsp-ai
 ```
