@@ -49,6 +49,9 @@ By default the VS Code plugin uses OpenAI and gpt-4o for completions. This is co
         }
       ]
     }
+  },
+  "lsp-ai.inlineCompletionConfiguration": {
+    "maxCompletionsPerSecond": 1
   }
 }
 ```
@@ -81,6 +84,9 @@ Here is an example using llama.cpp as the backend.
       "max_context": 2000,
       "max_new_tokens": 32
     }
+  },
+  "lsp-ai.inlineCompletionConfiguration": {
+    "maxCompletionsPerSecond": 1
   }
 }
 ```
@@ -107,6 +113,9 @@ Here is an example using Mistral AI FIM.
     "parameters": {
       "max_tokens": 32
     }
+  },
+  "lsp-ai.inlineCompletionConfiguration": {
+    "maxCompletionsPerSecond": 1
   }
 }
 ```
