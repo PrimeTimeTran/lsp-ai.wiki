@@ -8,7 +8,7 @@ Install with the `llama_cpp` feature to use [llama.cpp](https://github.com/ggerg
 cargo install lsp-ai -F llama_cpp
 ```
 
-Install with `llama_cpp` and `cublas` feature to use [llama.cpp](https://github.com/ggerganov/llama.cpp) models with cuBlas. **This is recommended for MacOS users**
+Install with `llama_cpp` and `metal` feature to use [llama.cpp](https://github.com/ggerganov/llama.cpp) models with metal. **This is recommended for MacOS users**
 ```bash
 cargo install lsp-ai -F llama_cpp -F metal
 ```
