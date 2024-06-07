@@ -19,5 +19,7 @@ cargo install lsp-ai -F llama_cpp -F metal
 
 Install with `llama_cpp` and `cublas` feature to use [llama.cpp](https://github.com/ggerganov/llama.cpp) models with cuBlas. **This is recommended for Linux users with Nvidia GPUs**
 ```bash
-cargo install lsp-ai -F llama_cpp -F cublas
+cargo install lsp-ai -F llama_cpp -F cuda
 ```
+
+Note that we use the [llama-cpp-rs](https://github.com/utilityai/llama-cpp-rs) crate to bind to llama.cpp if there are issues compiling Cuda or Metal, please make an issue on their page.
