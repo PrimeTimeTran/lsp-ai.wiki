@@ -10,9 +10,9 @@ Note that the goal behind LSP-AI is to provide shared functionality that editor 
 # Plugins
 
 ## VS Code
-The LSP-AI project maintains an official VS Code plugin. Functionality is currently limited, but it supports inline completion and a custom function `lsp-ai.generation`.
-
 [The official VS Code LSP-AI plugin marketplace link](https://marketplace.visualstudio.com/items?itemName=SilasMarvin.lsp-ai).
+
+The LSP-AI project maintains an official VS Code plugin. Functionality is currently limited, but it supports inline completion and a custom function `lsp-ai.generation`.
 
 **By default this plugin uses OpenAI with `gpt-4o` as the backend for completion. For this to work, please set the `OPENAI_API_KEY` env variable, or use a different configuration as outlined before.**
 
