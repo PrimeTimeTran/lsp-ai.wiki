@@ -22,4 +22,6 @@ Install with `llama_cpp` and `cublas` feature to use [llama.cpp](https://github.
 cargo install lsp-ai -F llama_cpp -F cuda
 ```
 
+If you are having compilation errors installing with `cuda` support. You may need to set the `C++` compiler to an older version. You can do so by setting the environment variable: `CXX="g++-11"`.
+
 Note that we use the [llama-cpp-rs](https://github.com/utilityai/llama-cpp-rs) crate to bind to llama.cpp if there are issues compiling Cuda or Metal, please make an issue on their page.
