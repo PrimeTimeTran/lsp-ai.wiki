@@ -52,7 +52,7 @@ LSP-AI binds directly to the llama.cpp library and runs LLMs locally.
 Parameters:
 - **repository** the HuggingFace repository the model is located in
 - **name** the name of the model file
-- **file_path** the path to a gguf file to use (Either provide `file_path` or `repository` and `name)
+- **file_path** the path to a gguf file to use (either provide `file_path` or `repository` and `name`)
 - **n_ctx** the maximum number of tokens the model can process at once
 - **n_gpu_layers** the number of layers to offload onto the GPU
 - **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
