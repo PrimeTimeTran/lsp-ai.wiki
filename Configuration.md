@@ -59,7 +59,7 @@ Parameters:
 ### Ollama Models
 
 LSP-AI uses the Ollama API over localhost.
-
+```json
 {
   "models": {
     "model1": {
@@ -68,6 +68,7 @@ LSP-AI uses the Ollama API over localhost.
     }
   }
 }
+```
 
 Parameters:
 - **model** the model to use
