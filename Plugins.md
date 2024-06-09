@@ -1,7 +1,8 @@
 # Why Plugins
-LSP-AI is meant to be used by editor specific plugins. 
 
-By default it provides `textDocument/completion` capabilities which is enough for most editors with language server support to have decent LLM powered auto completion. 
+LSP-AI is meant to be used by editor specific plugins.
+
+By default it provides `textDocument/completion` capabilities which is enough for most editors with language server support to have decent LLM powered auto completion.
 
 However, to replicate inline completion like VS Code's copilot plugin, editor specific plugins must typically be written.
 
@@ -10,6 +11,7 @@ Note that the goal behind LSP-AI is to provide shared functionality that editor 
 # Plugins
 
 ## VS Code
+
 [The official VS Code LSP-AI plugin marketplace link](https://marketplace.visualstudio.com/items?itemName=SilasMarvin.lsp-ai).
 
 The LSP-AI project maintains an official VS Code plugin. Functionality is currently limited, but it supports inline completion and a custom function `lsp-ai.generation`.
@@ -37,7 +39,7 @@ By default the VS Code plugin uses OpenAI and gpt-4o for completions. This is co
         "type": "open_ai",
         "chat_endpoint": "https://api.openai.com/v1/chat/completions",
         "model": "gpt-4o",
-        "auth_token_env_var_name": "OPENAI_API_KEY"
+        "auth_token": "OPENAI_API_KEY" // Must be named auth_token
       }
     }
   },
@@ -112,7 +114,7 @@ Here is an example using Mistral AI FIM.
         "type": "mistral_fim",
         "fim_endpoint": "https://api.mistral.ai/v1/fim/completions",
         "model": "codestral-latest",
-        "auth_token_env_var_name": "MISTRAL_API_KEY"
+        "auth_token": "MISTRAL_API_KEY" // Must be named auth_token
       }
     }
   },
