@@ -24,6 +24,7 @@ At server initialization, LSP-AI configures models per the `models` key specific
 
 There are currently four different types of configurable models:
 - llama.cpp models
+- Ollama models
 - OpenAI API compatible models
 - Anthropic API compatible models
 - Mistral AI API compatible models
@@ -53,6 +54,23 @@ Parameters:
 - **name** the name of the model file
 - **n_ctx** the maximum number of tokens the model can process at once
 - **n_gpu_layers** the number of layers to offload onto the GPU
+- **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
+
+### Ollama Models
+
+LSP-AI uses the Ollama API over localhost.
+
+{
+  "models": {
+    "model1": {
+      "type": "ollama",
+      "model": "deepseek-coder"
+    }
+  }
+}
+
+Parameters:
+- **model** the model to use
 - **max_requests_per_second** rate limits requests (some editors like to send a lot of completion requests)
 
 ### OpenAI Compatible APIs
@@ -217,6 +235,12 @@ The other parameters available are dependent on the backend being used.
 - **chat_template** the jinja template to use. Currently we use [MiniJinja](https://docs.rs/minijinja/latest/minijinja/) as the backend.
 - **chat_format** the chat template format to use. This is directly forwarded to llama.cpp's [apply_chat_template function](https://github.com/ggerganov/llama.cpp/wiki/Templates-supported-by-llama_chat_apply_template). 
 
+**Ollama:**
+- **options** passes additional options to the model. See [Ollama docs](https://github.com/ollama/ollama/blob/main/docs/modelfile.md#valid-parameters-and-values) for more info.
+- **template** - see [Ollama docs](https://github.com/ollama/ollama/blob/main/docs/api.md)
+- **system** - see [Ollama docs](https://github.com/ollama/ollama/blob/main/docs/api.md)
+- **keep_alive** - see [Ollama docs](https://github.com/ollama/ollama/blob/main/docs/api.md)
+
 **OpenAI:**
 - **max_tokens** restricts the number of tokens to generate
 - **top_p** - see [OpenAI docs](https://platform.openai.com/docs/api-reference/chat/create)
@@ -363,6 +387,132 @@ The other parameters available are dependent on the backend being used.
     "parameters": {
       "max_context": 2000,
       "max_new_tokens": 32
+    }
+  }
+}
+```
+
+## Ollama
+
+### FIM
+```json
+{
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "ollama",
+      "model": "deepseek-coder"
+    }
+  },
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "fim": {
+        "start": "<｜fim▁begin｜>",
+        "middle": "<｜fim▁hole｜>",
+        "end": "<｜fim▁end｜>"
+      },
+      "max_context": 2000,
+      "options": {
+        "num_predict": 32
+      }
+    }
+  }
+}
+```
+
+### Chat
+```json
+{
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "ollama",
+      "model": "llama3"
+    }
+  },
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "max_context": 1800,
+      "options": {
+        "num_predict": 32
+      },
+      "system": "Instructions:\n- You are an AI programming assistant.\n- Given a piece of code with the cursor location marked by \"<CURSOR>\", replace \"<CURSOR>\" with the correct code or comment.\n- First, think step-by-step.\n- Describe your plan for what to build in pseudocode, written out in great detail.\n- Then output the code replacing the \"<CURSOR>\"\n- Ensure that your completion fits within the language context of the provided code snippet (e.g., Python, JavaScript, Rust).\n\nRules:\n- Only respond with code or comments.\n- Only replace \"<CURSOR>\"; do not include any previously written code.\n- Never include \"<CURSOR>\" in your response\n- If the cursor is within a comment, complete the comment meaningfully.\n- Handle ambiguous cases by providing the most contextually appropriate completion.\n- Be consistent with your responses.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "def greet(name):\n    print(f\"Hello, {<CURSOR>}\")"
+        },
+        {
+          "role": "assistant",
+          "content": "name"
+        },
+        {
+          "role": "user",
+          "content": "function sum(a, b) {\n    return a + <CURSOR>;\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "fn multiply(a: i32, b: i32) -> i32 {\n    a * <CURSOR>\n}"
+        },
+        {
+          "role": "assistant",
+          "content": "b"
+        },
+        {
+          "role": "user",
+          "content": "# <CURSOR>\ndef add(a, b):\n    return a + b"
+        },
+        {
+          "role": "assistant",
+          "content": "Adds two numbers"
+        },
+        {
+          "role": "user",
+          "content": "# This function checks if a number is even\n<CURSOR>"
+        },
+        {
+          "role": "assistant",
+          "content": "def is_even(n):\n    return n % 2 == 0"
+        },
+        {
+          "role": "user",
+          "content": "{CODE}"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Completion
+```json
+{
+  "memory": {
+    "file_store": {}
+  },
+  "models": {
+    "model1": {
+      "type": "ollama",
+      "model": "deepseek-coder"
+    }
+  },
+  "completion": {
+    "model": "model1",
+    "parameters": {
+      "max_context": 2000,
+      "options": {
+        "num_predict": 32
+      }
     }
   }
 }
